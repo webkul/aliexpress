@@ -111,11 +111,15 @@ class IopClient
 		$errno = curl_errno($ch);
 
 		if ($errno) {
-			curl_close($ch);
+			if (PHP_VERSION_ID < 80000) {
+				curl_close($ch);
+			}
 			throw new \Exception($errno, 0);
 		} else {
 			$httpStatusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-			curl_close($ch);
+			if (PHP_VERSION_ID < 80000) {
+				curl_close($ch);
+			}
 			if (200 !== $httpStatusCode) {
 				throw new \Exception($reponse, $httpStatusCode);
 			}
@@ -196,11 +200,15 @@ class IopClient
 
 		$errno = curl_errno($ch);
 		if ($errno) {
-			curl_close($ch);
+			if (PHP_VERSION_ID < 80000) {
+				curl_close($ch);
+			}
 			throw new \Exception($errno, 0);
 		} else {
 			$httpStatusCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-			curl_close($ch);
+			if (PHP_VERSION_ID < 80000) {
+				curl_close($ch);
+			}
 			if (200 !== $httpStatusCode) {
 				throw new \Exception($response, $httpStatusCode);
 			}
